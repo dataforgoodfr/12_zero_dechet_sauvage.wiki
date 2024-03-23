@@ -14,7 +14,7 @@ Cette application doit comprendre/permettre :
 ## Contexte relatif à l'application déjà existante
 Un site web permet déjà à l'ensemble des acteurs du ramassage de rentrer les données relatives à leurs différents ramassages. Une partie de ces données sont ensuite présentées sur un site web de manière globale.
 Ce site permet également à un(des) acteur(s) comme MerTerre d'avoir accès à des exports des données sous-jacente.
-Ces exports n'ont pas le même schéma que celui de la base du site zéro déchet sauvage mais permettent le traitement et l'analyse des données par MerTerre (base de type wide cad avec énormément de colonnes).
+Ces exports n'ont pas le même schéma que celui de la base du site zéro déchet sauvage mais permettent le traitement et l'analyse des données par MerTerre (base de type wide cad avec énormément de colonnes). Ces exports sont retraités à la main par MerTerre qui corrige certaines erreurs de saisie.
 
 L'application est en Php / réact et la base de données est stockée sur une base Cassandra.
 Nous n'avons pas accès à la base de données directement mais un dump nous a été fournis. Il contient de nombreux objets dont nous n'avons pas besoin et nous n'avons pas une bonne connaissance de ces bases. (La connaissance de Merterre est sur les bases fournies grâce aux exports par sur la base elle-même).
@@ -23,7 +23,7 @@ Nous n'avons pas accès à la base de données directement mais un dump nous a �
 ## Scope
 L'intégration de cette application au sein du site web zéro déchet sauvage n'est pas à l'ordre du jour pour cette saison.
 Par conséquent : 
-* nous n'irons pas taper directement sur la base de données de l'application mais travaillerons à partir d'exports fourni par Merterre
+* nous n'irons pas taper directement sur la base de données de l'application mais travaillerons à partir d'exports fournis par Merterre
 * nous devons prévoir un process de mise à jour des données
 * nous devons gérer la partie authentification 
 * nous devons permettre à des admins de créer des utilisateurs et de gérer les données auxquelles ces utilisateurs ont accès
@@ -48,19 +48,45 @@ Inconvénients
 * nécessite la création d'une interface administrateur pour gérer l'accès aux données des différents clients
 
 
-### Superset / métabase
+### Superset / Métabase
 Avantages
 * application de dashboarding : tous les graphiques peuvent être réalisés en clique bouton. Il sera possible pour MerTerre de faire évoluer les graphiques / pages mise à disposition des collectivités
 * la partie authentification est gérer par l'app 
 * on peut gérer l'accès aux données grâce au row-level security qui peut être gérer à la main par un utilisateur admin
 * peut s'intégrer facilement à un autre site grâce à l'embedding
-* MerTerre pourrait se servir de superset pour exploiter et analyser les données de son côté (pas dans les objectifs de la saison)
+* il y a une gestion du cache intégré
+* [Bonus] MerTerre pourrait se servir de superset pour exploiter et analyser les données de son côté (pas dans les objectifs de la saison)
 
 
 Inconvénients
-* Plus limité sur ce qu'il est possible de faire graphiquement mais malgré tout large choix (gallerie superset [ici](https://apache-superset.readthedocs.io/en/0.35.2/gallery.html) / gallerie métabase [ici](https://www.metabase.com/dashboards/))
+* Plus limité sur ce qu'il est possible de faire graphiquement mais malgré tout large choix (gallerie superset [ici](https://apache-superset.readthedocs.io/en/0.35.2/gallery.html) / gallerie métabase [ici](https://www.metabase.com/dashboards/)). 
 * sur superset il est possible de développer de nouveaux plugins si les librairies ne nous conviennent pas (avec des compétences en javascript)
 * sauf si on met un process de mise en prod spécifique des graphiques / tableau de bord, un utilisateur avec un compte admin pourrait accidentellement modifier un graphique en production
+* sur superset : la gestion des filtres est absolument pas user friendly ! (C'est dans la roadmap 2024 d'améliorer les possibilités)
+* sur superset : la traduction française est parfois douteuse. (Mais si l'anglais est ok c'est bien.)
+
+## Stockage des données
+Les données nous sont transmises sous la forme de fichier Excel d'export. Ces fichiers ont été retraités par MerTerre en partie.
+Pour le moment nous avons : 
+* un export concernant les informations des ramassages qui ont eu lieu
+* un export concernant les structures
+* un export concernant les actions à venir
+
+Ces données sont ensuite retraitées / remise en forme par nos soins (cf branche exploration augmentation des données) avant d'être exploitées pour la visualisation. 
+
+Nous envisageons de les stocker sur une base SQL (Postgresql?).
+
+L'usage d'une base de données pose / implique deux points : 
+1. La définition d'une modélisation des données (TODO)
+2. Le langage utilisé pour transformer les données : 
+2.1 Est-ce que nous transformons les données grâce à un code python avant de les insérer en base?
+2.2 Est-ce que nous insérons les données puis nous les transformons en SQL (utilisation possible de dbt)?
+
+Note le point 1 : ne pas oublier d'inclure la partie gestion des clients / accès aux données dans la bdd.
+
+Sur le point 2 : 
+- côté export sur les structures nous n'avons que l'adresse mais pas les coordonnées gps. Il va être nécessaire de faire appel à une api en open-source pour obtenir les points gps (==python). Ce point peut être traité de manière isolée en python même si nous prenons l'option 2.2
+
 
 
 
