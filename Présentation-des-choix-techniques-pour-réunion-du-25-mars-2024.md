@@ -79,13 +79,26 @@ Nous envisageons de les stocker sur une base SQL (Postgresql?).
 L'usage d'une base de données pose / implique deux points : 
 1. La définition d'une modélisation des données (TODO)
 2. Le langage utilisé pour transformer les données : 
-2.1 Est-ce que nous transformons les données grâce à un code python avant de les insérer en base?
-2.2 Est-ce que nous insérons les données puis nous les transformons en SQL (utilisation possible de dbt)?
+2.1. Est-ce que nous transformons les données grâce à un code python avant de les insérer en base?
+2.2.  Est-ce que nous insérons les données puis nous les transformons en SQL (utilisation possible de dbt)?
 
 Note le point 1 : ne pas oublier d'inclure la partie gestion des clients / accès aux données dans la bdd.
 
 Sur le point 2 : 
-- côté export sur les structures nous n'avons que l'adresse mais pas les coordonnées gps. Il va être nécessaire de faire appel à une api en open-source pour obtenir les points gps (==python). Ce point peut être traité de manière isolée en python même si nous prenons l'option 2.2
+- côté export sur les structures nous n'avons que l'adresse mais pas les coordonnées gps. Il va être nécessaire de faire appel à une api en open-source pour obtenir les points gps (==python). Ce point peut être traité de manière isolée en python même si nous prenons l'option 2.2.
+
+## Ingestion / mise à jour des données
+Comme nous n'avons pour le moment pas accès à la base de données nous allons devoir gérer un mécanisme qui permet de mettre à jour les données à partir des exports à une fréquence donnée.
+
+Question pour MerTerre : à quelle fréquence pense-t-on mettre à jour les données?
+
+Nous avons deux possibilités : 
+1. déposer les fichiers sur un bucket et avoir un process cron (ou plus évolué) qui recharge / va checker si on a de nouvelles données et les insère
+2. prévoir dans la partie admin de l'app (ou créer une seconde app spécifique pour ce sujet) la possibilité de mettre à jour les données
+* Avantages : on peut imaginer faire des checks pour que Merterre puisse s'assurer la validité des données qui sont insérées. On ne lance le process d'insertion / renouvellement des données uniquement lorsqu'on a un nouvel export.
+* Inconvénient : travail supplémentaire
+
+
 
 
 
