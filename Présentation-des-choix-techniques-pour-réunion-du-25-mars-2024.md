@@ -63,6 +63,10 @@ Inconvénients
 * sur superset : la gestion des filtres est absolument pas user friendly ! (C'est dans la roadmap 2024 d'améliorer les possibilités)
 * sur superset : la traduction française est parfois douteuse. (Mais si l'anglais est ok c'est bien.)
 
+### Choix 
+Pour aider à se décider [une petite vidéo](https://www.youtube.com/watch?v=0JHHWe6LysE) ?
+
+
 ## Stockage des données
 Les données nous sont transmises sous la forme de fichiers Excel d'export. Ces fichiers ont été retraités par MerTerre en partie.
 Pour le moment nous avons : 
