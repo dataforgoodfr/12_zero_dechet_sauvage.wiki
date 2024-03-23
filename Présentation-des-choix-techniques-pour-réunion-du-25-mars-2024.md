@@ -36,8 +36,31 @@ Au vu du besoin présenté nous pouvons :
 1. développer une application en python type Dash
 2. se servir d'outil de dahsboarding comme métabase et superset
 
-Dash
+### Dash
+Avantages
+* permet de soigner les graphiques présentés (bonne intégration avec plotly)
+* cohérent avec les compétences des bénévoles sur le projet jusque là
+* permet de gérer la partie ingestion de nouveaux export et de contrôler la qualité des données avant de les insérer (note : on peut faire deux applications : une pour la partie admin qui irait écrire en base et une seconde de visualisation simple. Auquel cas on peut avoir une application dash et une de type superset/métabase)
 
+Inconvénients 
+* nécessite des compétences en code pour faire évoluer les graphiques / les visualisations
+* nécessite le développement de la partie authentification
+* nécessite la création d'une interface administrateur pour gérer l'accès aux données des différents clients
+
+
+### Superset / métabase
+Avantages
+* application de dashboarding : tous les graphiques peuvent être réalisés en clique bouton. Il sera possible pour MerTerre de faire évoluer les graphiques / pages mise à disposition des collectivités
+* la partie authentification est gérer par l'app 
+* on peut gérer l'accès aux données grâce au row-level security qui peut être gérer à la main par un utilisateur admin
+* peut s'intégrer facilement à un autre site grâce à l'embedding
+* MerTerre pourrait se servir de superset pour exploiter et analyser les données de son côté (pas dans les objectifs de la saison)
+
+
+Inconvénients
+* Plus limité sur ce qu'il est possible de faire graphiquement mais malgré tout large choix (gallerie superset [ici](https://apache-superset.readthedocs.io/en/0.35.2/gallery.html) / gallerie métabase [ici](https://www.metabase.com/dashboards/))
+* sur superset il est possible de développer de nouveaux plugins si les librairies ne nous conviennent pas (avec des compétences en javascript)
+* sauf si on met un process de mise en prod spécifique des graphiques / tableau de bord, un utilisateur avec un compte admin pourrait accidentellement modifier un graphique en production
 
 
 
