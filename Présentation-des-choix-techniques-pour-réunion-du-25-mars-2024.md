@@ -1,12 +1,10 @@
-Welcome to the 12_zero_dechet_sauvage wiki!
-
 # Présentation du projet 
 ## Objectif
 
-L'objectif de cette saison est de fournir une première application qui permettra à des collectivités territoriales de visualiser les données de ramassage des déchets et ses acteurs sur son territoire.
+L'objectif de cette saison est de fournir une première application qui permettra à des collectivités territoriales de visualiser les données de ramassage des déchets et des acteurs sur son territoire.
 
 Cette application doit comprendre/permettre : 
-* plusieurs onglets présentant les différents aspects des données (Actions, structures, hotspot et data)
+* plusieurs onglets présentant les différents aspects des données (actions, structures, hotspots et data)
 * l'authentification des collectivités
 * la restriction de l'accès des données selon l'utilisateur qui se connecte
 * la mise à jour des données avec les nouveaux ramassages
@@ -17,7 +15,7 @@ Ce site permet également à un(des) acteur(s) comme MerTerre d'avoir accès à 
 Ces exports n'ont pas le même schéma que celui de la base du site zéro déchet sauvage mais permettent le traitement et l'analyse des données par MerTerre (base de type wide cad avec énormément de colonnes). Ces exports sont retraités à la main par MerTerre qui corrige certaines erreurs de saisie.
 
 L'application est en Php / réact et la base de données est stockée sur une base Cassandra.
-Nous n'avons pas accès à la base de données directement mais un dump nous a été fournis. Il contient de nombreux objets dont nous n'avons pas besoin et nous n'avons pas une bonne connaissance de ces bases. (La connaissance de Merterre est sur les bases fournies grâce aux exports par sur la base elle-même).
+Nous n'avons pas accès à la base de données directement mais un dump nous a été fournis. Il contient de nombreux objets dont nous n'avons pas besoin et nous n'avons pas une bonne connaissance de ces tables. (La connaissance de Merterre est sur les bases fournies grâce aux exports par sur la base elle-même). Un premier schéma partiel a été réalisé [ici](https://data-for-good.slack.com/archives/C06F4TJM665/p1709915761319029).
 
 
 ## Scope
@@ -40,6 +38,7 @@ Au vu du besoin présenté nous pouvons :
 Avantages
 * permet de soigner les graphiques présentés (bonne intégration avec plotly)
 * cohérent avec les compétences des bénévoles sur le projet jusque là
+* répond au besoin technique
 * permet de gérer la partie ingestion de nouveaux export et de contrôler la qualité des données avant de les insérer (note : on peut faire deux applications : une pour la partie admin qui irait écrire en base et une seconde de visualisation simple. Auquel cas on peut avoir une application dash et une de type superset/métabase)
 
 Inconvénients 
@@ -50,29 +49,28 @@ Inconvénients
 
 ### Superset / Métabase
 Avantages
-* application de dashboarding : tous les graphiques peuvent être réalisés en clique bouton. Il sera possible pour MerTerre de faire évoluer les graphiques / pages mise à disposition des collectivités
-* la partie authentification est gérer par l'app 
-* on peut gérer l'accès aux données grâce au row-level security qui peut être gérer à la main par un utilisateur admin
+* application de dashboarding : tous les graphiques peuvent être réalisés en clique bouton. Il sera possible pour MerTerre de faire évoluer les graphiques / pages mise à disposition des collectivités avec un compte admin
+* la partie authentification est géré par l'outil 
+* peut gérer l'accès aux données grâce au row-level security qui peut être gérer à la main par un utilisateur admin
 * peut s'intégrer facilement à un autre site grâce à l'embedding
 * il y a une gestion du cache intégré
-* [Bonus] MerTerre pourrait se servir de superset pour exploiter et analyser les données de son côté (pas dans les objectifs de la saison)
+* [Bonus] MerTerre pourrait se servir de l'outil pour exploiter et analyser les données de son côté (pas dans les objectifs de la saison)
 
 
 Inconvénients
-* Plus limité sur ce qu'il est possible de faire graphiquement mais malgré tout large choix (gallerie superset [ici](https://apache-superset.readthedocs.io/en/0.35.2/gallery.html) / gallerie métabase [ici](https://www.metabase.com/dashboards/)). 
-* sur superset il est possible de développer de nouveaux plugins si les librairies ne nous conviennent pas (avec des compétences en javascript)
+* Plus limité sur ce qu'il est possible de faire graphiquement mais malgré tout large choix (galerie superset [ici](https://apache-superset.readthedocs.io/en/0.35.2/gallery.html) / galerie métabase [ici](https://www.metabase.com/dashboards/)). [Sur superset il est possible de développer de nouveaux plugins si les librairies ne nous conviennent pas (avec des compétences en javascript) mais c'est assez loin de notre scope actuel]
 * sauf si on met un process de mise en prod spécifique des graphiques / tableau de bord, un utilisateur avec un compte admin pourrait accidentellement modifier un graphique en production
 * sur superset : la gestion des filtres est absolument pas user friendly ! (C'est dans la roadmap 2024 d'améliorer les possibilités)
 * sur superset : la traduction française est parfois douteuse. (Mais si l'anglais est ok c'est bien.)
 
 ## Stockage des données
-Les données nous sont transmises sous la forme de fichier Excel d'export. Ces fichiers ont été retraités par MerTerre en partie.
+Les données nous sont transmises sous la forme de fichiers Excel d'export. Ces fichiers ont été retraités par MerTerre en partie.
 Pour le moment nous avons : 
 * un export concernant les informations des ramassages qui ont eu lieu
 * un export concernant les structures
 * un export concernant les actions à venir
 
-Ces données sont ensuite retraitées / remise en forme par nos soins (cf branche exploration augmentation des données) avant d'être exploitées pour la visualisation. 
+Ces données sont ensuite retraitées / remises en forme par nos soins (cf branche exploration augmentation des données) avant d'être exploitées pour la visualisation. 
 
 Nous envisageons de les stocker sur une base SQL (Postgresql?).
 
@@ -80,7 +78,7 @@ L'usage d'une base de données pose / implique deux points :
 1. La définition d'une modélisation des données (TODO)
 2. Le langage utilisé pour transformer les données : 
 2.1. Est-ce que nous transformons les données grâce à un code python avant de les insérer en base?
-2.2.  Est-ce que nous insérons les données puis nous les transformons en SQL (utilisation possible de dbt)?
+2.2. Est-ce que nous insérons les données puis nous les transformons en SQL (utilisation possible de dbt)?
 
 Note le point 1 : ne pas oublier d'inclure la partie gestion des clients / accès aux données dans la bdd.
 
@@ -96,7 +94,7 @@ Nous avons deux possibilités :
 1. déposer les fichiers sur un bucket et avoir un process cron (ou plus évolué) qui recharge / va checker si on a de nouvelles données et les insère
 2. prévoir dans la partie admin de l'app (ou créer une seconde app spécifique pour ce sujet) la possibilité de mettre à jour les données
 * Avantages : on peut imaginer faire des checks pour que Merterre puisse s'assurer la validité des données qui sont insérées. On ne lance le process d'insertion / renouvellement des données uniquement lorsqu'on a un nouvel export.
-* Inconvénient : travail supplémentaire
+* Inconvénient : travail supplémentaire pour créer cette partie de l'app / cette nouvelle app.
 
 
 
