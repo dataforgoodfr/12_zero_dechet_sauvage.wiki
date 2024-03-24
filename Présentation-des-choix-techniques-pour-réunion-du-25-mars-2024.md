@@ -20,12 +20,14 @@ Nous n'avons pas accès à la base de données directement mais un dump nous a �
 
 ## Scope
 L'intégration de cette application au sein du site web zéro déchet sauvage n'est pas à l'ordre du jour pour cette saison.
+
 Par conséquent : 
 * nous n'irons pas taper directement sur la base de données de l'application mais travaillerons à partir d'exports fournis par Merterre
 * nous devons prévoir un process de mise à jour des données
 * nous devons gérer la partie authentification 
 * nous devons permettre à des admins de créer des utilisateurs et de gérer les données auxquelles ces utilisateurs ont accès
 
+Question pour MerTerre : il a été acté que nous n'allons pas intégrer notre travail dans le site zéro-dechet-sauvage pour le moment, souhaitez-vous déjà le mettre à disposition de collectivités ou la mise à disposition se fera plus tard quand tout aura été intégré?
 
 # Choix techniques
 
@@ -34,7 +36,6 @@ Au vu du besoin présenté nous pouvons :
 1. développer une application en python type Dash
 2. se servir d'outil de dahsboarding comme métabase et superset
 
-Question pour MerTerre : il a été acté que nous n'allons pas intégrer notre travail dans le site zéro-dechet-sauvage pour le moment, souhaitez-vous déjà le mettre à disposition de collectivités ou la mise à disposition se fera plus tard quand tout aura été intégré?
 
 ### Dash
 Avantages
