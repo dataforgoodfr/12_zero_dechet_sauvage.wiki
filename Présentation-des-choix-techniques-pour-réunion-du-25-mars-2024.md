@@ -34,6 +34,8 @@ Au vu du besoin présenté nous pouvons :
 1. développer une application en python type Dash
 2. se servir d'outil de dahsboarding comme métabase et superset
 
+Question pour MerTerre : il a été acté que nous n'allons pas intégrer notre travail dans le site zéro-dechet-sauvage pour le moment, souhaitez-vous déjà le mettre à disposition de collectivités ou la mise à disposition se fera plus tard quand tout aura été intégré?
+
 ### Dash
 Avantages
 * permet de soigner les graphiques présentés (bonne intégration avec plotly)
@@ -43,7 +45,7 @@ Avantages
 
 Inconvénients 
 * nécessite des compétences en code pour faire évoluer les graphiques / les visualisations
-* nécessite le développement de la partie authentification, cf [la doc](https://dash.plotly.com/authentication)
+* nécessite le développement de la partie authentification, cf [la doc](https://dash.plotly.com/authentication). Pour ça la version gratuite de dash ne suffira pas et il faudra sûrement intégré du flask pour gérer ça
 * nécessite la création d'une interface administrateur pour gérer l'accès aux données des différents clients
 
 
