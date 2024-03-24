@@ -43,7 +43,7 @@ Avantages
 
 Inconvénients 
 * nécessite des compétences en code pour faire évoluer les graphiques / les visualisations
-* nécessite le développement de la partie authentification
+* nécessite le développement de la partie authentification, cf [la doc](https://dash.plotly.com/authentication)
 * nécessite la création d'une interface administrateur pour gérer l'accès aux données des différents clients
 
 
