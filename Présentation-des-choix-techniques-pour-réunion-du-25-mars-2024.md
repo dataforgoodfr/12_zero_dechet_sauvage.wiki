@@ -14,7 +14,7 @@ Un site web permet déjà à l'ensemble des acteurs du ramassage de rentrer les 
 Ce site permet également à un(des) acteur(s) comme MerTerre d'avoir accès à des exports des données sous-jacente.
 Ces exports n'ont pas le même schéma que celui de la base du site zéro déchet sauvage mais permettent le traitement et l'analyse des données par MerTerre (base de type wide cad avec énormément de colonnes). Ces exports sont retraités à la main par MerTerre qui corrige certaines erreurs de saisie.
 
-L'application est en Php / réact et la base de données est stockée sur une base Cassandra.
+L'application est en Php / réact et la base de données est stockée sur une base MariaDB.
 Nous n'avons pas accès à la base de données directement mais un dump nous a été fournis. Il contient de nombreux objets dont nous n'avons pas besoin et nous n'avons pas une bonne connaissance de ces tables. (La connaissance de Merterre est sur les bases fournies grâce aux exports par sur la base elle-même). Un premier schéma partiel a été réalisé [ici](https://data-for-good.slack.com/archives/C06F4TJM665/p1709915761319029).
 
 
