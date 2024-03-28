@@ -15,3 +15,4 @@ Le travail technique a été réparti entre les volontaires de la manière suiva
 - **Onglet data** : @Vincentdata @tgazagnes 
 
 Le suivi des tâches peut se retrouver sur clickup par [ici](https://app.clickup.com/9015413620/v/l/8cnrjvm-175).
+
