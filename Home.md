@@ -11,7 +11,7 @@ Le travail technique a été réparti entre les volontaires de la manière suiva
 - **nettoyage des données** : @florianeduccini
 - **Onglet actions** : @Mendi33 @ValerieNevo
 - **Onglet structures** : @florianeduccini
-- **Onglet hotspots** : @linh-dinh-1012 
+- **Onglet hotspots** : @linh-dinh-1012 , @Joaquim Diaz, @Hadrien Moncomble
 - **Onglet data** : @Vincentdata @tgazagnes 
 
 Le suivi des tâches peut se retrouver sur clickup par [ici](https://app.clickup.com/9015413620/v/l/8cnrjvm-175).
